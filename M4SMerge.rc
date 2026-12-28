@@ -1,0 +1,50 @@
+#include <windows.h>
+
+1 DIALOGEX 0,0,760,580
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "M4S 批量合并工具 Win32"
+FONT 9, "MS Shell Dlg", 0,0,0
+BEGIN
+    LTEXT           "输入根文件夹:",-1,8,8,80,14
+    EDITTEXT        IDC_EDIT_INPUTDIR,92,6,480,18,ES_AUTOHSCROLL
+    PUSHBUTTON      "选择...",IDC_BTN_BROWSE_INPUT,580,6,100,20
+
+    LTEXT           "输出文件夹:",-1,8,32,80,14
+    EDITTEXT        IDC_EDIT_OUTPUTDIR,92,30,480,18,ES_AUTOHSCROLL
+    PUSHBUTTON      "选择...",IDC_BTN_BROWSE_OUTPUT,580,30,100,20
+
+    LTEXT           "FFMPEG路径:",-1,8,56,80,14
+    EDITTEXT        IDC_EDIT_FFMPEG_PATH,92,54,480,18,ES_AUTOHSCROLL
+    PUSHBUTTON      "浏览...",IDC_BTN_BROWSE_FFMPEG,580,54,100,20
+
+    LTEXT           "输出格式:",-1,8,80,60,14
+    COMBOBOX        IDC_COMBO_FORMAT,72,78,110,80,CBS_DROPDOWNLIST
+
+    LTEXT           "码率(空=copy):",-1,200,80,90,14
+    EDITTEXT        IDC_EDIT_BITRATE,300,78,110,18,ES_AUTOHSCROLL
+
+    LTEXT           "文件名模板(${index}=序号):",-1,430,80,140,14
+    EDITTEXT        IDC_EDIT_FILENAME_TPL,580,78,95,18,ES_AUTOHSCROLL
+
+    CONTROL         "跳过已存在文件",IDC_CHECK_SKIP_EXIST,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,102,120,14
+
+    PUSHBUTTON      "开始批量合并",IDC_BTN_START,120,100,130,28
+    PUSHBUTTON      "停止任务",IDC_BTN_STOP,260,100,120,28
+    PUSHBUTTON      "保存日志",IDC_BTN_SAVE_LOG,400,100,110,28
+    PUSHBUTTON      "清空日志",IDC_BTN_CLEAR_LOG,520,100,110,28
+
+    CONTROL         "",IDC_PROGRESS_BAR,"msctls_progress32",WS_BORDER,8,140,730,14
+    LTEXT           "0/0",IDC_STATIC_PROGRESSINFO,8,160,200,14
+
+    EDITTEXT        IDC_EDIT_LOG,8,180,730,380,ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+1 24 DISCARDABLE BEGIN
+"<assembly xmlns=""urn:schemas-microsoft-com:asm.v1"" manifestVersion=""1.0"">"
+"<dependency>"
+"<dependentAssembly>"
+"<assemblyIdentity type=""win32"" name=""Microsoft.Windows.Common-Controls"" version=""6.0.0.0"" processorArchitecture=""*"" publicKeyToken=""6595b64144ccf1df"" language=""*""/>"
+"</dependentAssembly>"
+"</dependency>"
+"</assembly>"
+END
